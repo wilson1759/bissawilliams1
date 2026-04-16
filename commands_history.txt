@@ -1,0 +1,34 @@
+=== HISTORIQUE DES COMMANDES TP1 - BISSA ===
+
+1. Creation du dossier
+mkdir bissa-flask-app && cd bissa-flask-app
+
+2. Construction de l'image
+docker build -t bissa-flask-app .
+
+3. Verification de l'image
+docker images
+
+4. Lancement du conteneur
+docker run -d -p 5000:5000 --name bissa-flask-container bissa-flask-app
+
+5. Verification du conteneur
+docker ps
+
+6. Connexion DockerHub
+docker login
+
+7. Tag de l'image
+docker tag bissa-flask-app wilsonlove995084/bissa-flask-app
+
+8. Push sur DockerHub
+docker push wilsonlove995084/bissa-flask-app
+
+9. Push sur GitHub
+git init
+git config --global user.email "ton_email@gmail.com"
+git config --global user.name "Bissa"
+git add .
+git commit -m "TP1 - Application Flask conteneurisee avec Docker par Bissa"
+git remote add origin https://github.com/wilson1759/Bissa-.git
+git push -u origin master
