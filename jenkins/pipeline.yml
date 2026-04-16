@@ -1,0 +1,41 @@
+pipeline {
+    agent any
+
+    environment {
+        // Vos identifiants Docker Hub
+        DOCKER_USER = 'wilsonlove995084'
+        IMAGE_NAME = 'bissa-flask-app'
+        REPO_URL = 'https://github.com/wilson1759/bissawilliams1.git'
+    }
+
+    stages {
+        stage('Clonage') {
+            steps {
+                // Récupération du code depuis GitHub
+                git branch: 'main', url: "${REPO_URL}"
+            }
+        }
+
+        stage('Image') {
+            steps {
+                script {
+                    // Construction de l'image Docker
+                    sh "docker build -t ${DOCKER_USER}/${IMAGE_NAME}:latest ."
+                }
+            }
+        }
+
+        stage('Publication') {
+            steps {
+                script {
+                    // Connexion et envoi vers DockerHub
+                    // Remarque : Nécessite que les identifiants soient configurés dans Jenkins
+                    withCredentials([usernamePassword(credentialsId: 'docker-hub-credentials', passwordVariable: 'DOCKER_PASSWORD', usernameVariable: 'DOCKER_USERNAME')]) {
+                        sh "echo ${DOCKER_PASSWORD} | docker login -u ${DOCKER_USERNAME} --password-stdin"
+                        sh "docker push ${DOCKER_USER}/${IMAGE_NAME}:latest"
+                    }
+                }
+            }
+        }
+    }
+}
